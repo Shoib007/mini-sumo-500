@@ -30,8 +30,8 @@ int BIN2 = 27; // GPIO25
 int PWMB = 17; // RX2 Pin
 
 // IR sensor pin
-int IR_FRONT = 32; // Front IR GPIO34
-int IR_BACK = 34; // Back IR GPIO35
+int IR_FRONT = 33; // Front IR GPIO33 (FR)
+int IR_BACK = 34; // Back IR GPIO34
 int FIR_val;
 int BIR_val;
 
@@ -351,8 +351,8 @@ void setup() {
   pinMode(IR_BACK, INPUT);
 
   // RF remote pins (same as IR for simplicity)
-  pinMode(RF_ON_PIN, INPUT);
-  pinMode(RF_OFF_PIN, INPUT);
+  pinMode(RF_ON_PIN, INPUT_PULLDOWN);
+  pinMode(RF_OFF_PIN, INPUT_PULLDOWN);
   // Robot status LED pin
   pinMode(ROBOT_STATUS_LED, OUTPUT);
 
