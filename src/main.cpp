@@ -12,7 +12,7 @@ bool debug = true;           // Set to true for debugging
 #define SEARCH_SPEED 30      // Speed for searching
 #define TURN_DELAY 100       // Delay for turning in milliseconds
 #define BACK_SPEED 180       // Speed for moving backward
-int SEARCH_RANGE = 1500;     // Range to search for opponent in mm
+int SEARCH_RANGE = 800;     // Range to search for opponent in mm
 int turnDirection = 0;       // 0: left, 1: right
 int LEFT_MOTOR_SPEED = 255;  // Max speed 255
 int RIGHT_MOTOR_SPEED = 255; // Max speed 255
@@ -213,17 +213,25 @@ void attackTarget(const ToFResult &tof)
   }
   else if (tof.L_inRange)
   {
-    // opponent on left: turn in place left to reacquire
-    turnDirection = 0;
-    motorControl(-TURN_SPEED, TURN_SPEED);
-    Serial.println("Attacking target - turning left");
+    if(tof.L <= 85) {
+      motorControl(-255, 255);
+    }else {
+      // opponent on left: turn in place left to reacquire
+      turnDirection = 0;
+      motorControl(-TURN_SPEED, TURN_SPEED);
+      Serial.println("Attacking target - turning left");
+    }
   }
   else if (tof.R_inRange)
   {
+    if (tof.R <= 60){
+      motorControl(255,-255);
+    }else{
     // opponent on right: turn in place right to reacquire
     turnDirection = 1;
     motorControl(TURN_SPEED, -TURN_SPEED);
     Serial.println("Attacking target - turning right");
+    }
   }
 }
 
